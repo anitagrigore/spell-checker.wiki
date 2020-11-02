@@ -41,3 +41,25 @@ For the Levenshtein distance, I wrote two different implementations, one that us
 
 ## Trie
 
+A Trie is an ordered tree data structure that has a constant number of children (in this case, 26 represented by the number of letters in the dictionary), ?? where words can be saved, letter by letter, in the depth of it. ?? In my implementation, it supports insertions, deletions and searches of a word given as an argument to the function. Each node in the Trie contains a pointer to the parent node, an array of children and the number of it and a flag, _end_of_word_, that is set when the node is the end of a word from the dictionary.
+
+To insert a word, first I have to check for an existing prefix in the Trie, and then adding (if is necessary) the remaining letters and setting the flag _end_of_word_ on the last letter.
+
+To search for a word in the Trie, it's not enough to search the sequence of letters. For it to really be an existing word, the _end_of_word_ flag has to be set in the last letter of the wanted word. This way, if the word **moment** is already saved in the Trie, with the flag set only on the letter **t** and we search the word **mom**, the function _has_word_ will return false.
+
+Both the insertion and the search have a complexity of O(word_length).
+
+To implement the deletion, I considered 4 cases:
+* the word does not exist in the Trie, so there is nothing to delete
+* the word has no letter in common with another word, so delete all the nodes
+* the word has a prefix with another word, so delete until the _end_of_word_ is set
+* the word is a prefix for another word, so just set the _end_of_word_ flag to false
+
+Considering the cases listed above, the complexity varies, but the worst case scenario is, like for the insertion and search, O(word_length).
+
+The main advantage of this data structure that the search is proportionate with the length of the word, in contrast with other data structures where it is proportionate with the number of keys known. Also, another advantage is that this structure can save other types of keys, beside strings, depending on the necessity and the dictionary.
+
+A big disadvantage is the space needed for saving the words in the memory. A Trie saves, even if it's not necessary, 26 children for each node, which is very cost consuming for the memory use. 
+
+## Levenshtein distance
+
